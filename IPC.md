@@ -14,7 +14,7 @@ Everything below goes through `qs ipc call <target> <function> [args…]` — th
 | `edit` | `toggle` — widget edit mode (Home tab + left drawer) |
 | `switcher` | `toggle` |
 | `focus` | `toggle`, `pause`, `skip` |
-| `theme` | `toggle`, `light`, `dark`, `use <name>` (a theme file; `prism` = wallpaper palette), `cycle` |
+|  `theme` `install <url>` | `uninstall <name>` — download a theme file into themes/ / remove one (the active theme falls back to prism) — plus `toggle`, `light`, `dark`, `use <name>`, `cycle`| `toggle`, `light`, `dark`, `use <name>` (a theme file; `prism` = wallpaper palette), `cycle` |
 | `overview` | `toggle` |
 | `power` | `toggle` |
 | `cheatsheet` | `toggle` |
