@@ -87,9 +87,9 @@ The ordered spectrum behind `Theme.accent(n)` — island track peek, slider acce
 
 `text`, `display` and `mono` family names. Files listed in `fonts` are loaded at startup before any text renders — put the TTFs in `themes/fonts/` and list paths relative to `themes/`.
 
-### metrics — a theme with its own layout
+### metrics — optional layout overrides
 
-Optional px numbers; omitted keys keep the prism values. `pageGap` (dashboard gaps, prism 14), `columns` (Home tab column widths `[left, mid, right]`, prism `[372, 400, 330]`), `pageWidth` (dashboard card width, 1260), `drawerWidth` (420), `clockWidth`/`clockHeight` (780/648), `pillWidth`/`pillHeight` (270/60), `notifWidth` (400), `islandPad` (36). Themes can differ in **body**, not just palette — `midnight.json` (compact, 12 px) vs `catppuccin-mocha.json` (airy, 16 px).
+A theme **may** override layout (px numbers; omitted keys keep the prism values): `pageGap` (dashboard gaps, 14), `columns` (Home tab widths `[left, mid, right]`, `[372, 400, 330]`), `pageWidth` (1260), `drawerWidth` (420), `clockWidth`/`clockHeight` (780/648), `pillWidth`/`pillHeight` (270/60), `notifWidth` (400), `islandPad` (36). The **shipped themes don't use it** — the core owns the geometry, so every theme renders identically and only colours/fonts/shape differ.
 
 ## Porting a palette (how system24 was done)
 
