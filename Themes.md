@@ -87,6 +87,10 @@ The ordered spectrum behind `Theme.accent(n)` — island track peek, slider acce
 
 `text`, `display` and `mono` family names. Files listed in `fonts` are loaded at startup before any text renders — put the TTFs in `themes/fonts/` and list paths relative to `themes/`.
 
+### metrics — a theme with its own layout
+
+Optional px numbers; omitted keys keep the prism values. `pageGap` (dashboard gaps, prism 14), `columns` (Home tab column widths `[left, mid, right]`, prism `[372, 400, 330]`), `pageWidth` (dashboard card width, 1260), `drawerWidth` (420), `clockWidth`/`clockHeight` (780/648), `pillWidth`/`pillHeight` (270/60), `notifWidth` (400), `islandPad` (36). Themes can differ in **body**, not just palette — `midnight.json` (compact, 12 px) vs `catppuccin-mocha.json` (airy, 16 px).
+
 ## Porting a palette (how system24 was done)
 
 Take the source's `:root` block **verbatim** into `colors` — same names, same values (system24's is oklch with `var(--…)` aliases). Then fill `map`: text tiers, surface tiers, one accent. The only judgement call is the map itself; see the complete [`themes/system24.json`](https://github.com/ForeverAlkash/system24) in the theme's own repo. Pick fonts the same way — system24 ships DM Mono in `fonts/`.
