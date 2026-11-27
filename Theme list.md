@@ -14,6 +14,8 @@ Re-running the command with the same URL updates the file.
 | Theme | Style | Install |
 |---|---|---|
 | **[system24](https://github.com/ForeverAlkash/system24)** | TUI: neutral greys, one purple accent, DM Mono, square corners, 2px borders, flat opaque panels, card labels | `qs ipc call theme install https://raw.githubusercontent.com/ForeverAlkash/system24/main/system24.json` |
+| **[midnight](https://github.com/ForeverAlkash/midnight)** | deep blue glass: translucent panels over the frosted wallpaper (compositor blur), big radii, blue outlines, blue→purple gradient, Figtree | `qs ipc call theme install https://raw.githubusercontent.com/ForeverAlkash/midnight/main/midnight.json` |
+| **[catppuccin-mocha](https://github.com/ForeverAlkash/catppuccin-mocha)** | soft pastel: flat opaque rounded panels, lavender→blue→mauve gradient, official Catppuccin Mocha palette | `qs ipc call theme install https://raw.githubusercontent.com/ForeverAlkash/catppuccin-mocha/main/catppuccin-mocha.json` |
 | **prism** (default) | no file at all — the wallpaper palette, matugen repaints on every wallpaper change | `qs ipc call theme use prism` |
 
 ## Share a theme
