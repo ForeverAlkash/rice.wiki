@@ -87,6 +87,10 @@ The ordered spectrum behind `Theme.accent(n)` — island track peek, slider acce
 
 `text`, `display` and `mono` family names. Files listed in `fonts` are loaded at startup before any text renders — put the TTFs in `themes/fonts/` and list paths relative to `themes/`.
 
+### hyprland — window decorations
+
+A top-level `hyprland` object restyles Hyprland's windows: rounding, borders, the shadow. Keys are Hyprland 0.55+ option paths from a fixed whitelist — `decoration:rounding`, `general:border_size`, `general:col.active_border`, `general:col.inactive_border`, `decoration:shadow:enabled` / `:color` / `:range` / `:render_power`. Colours are `rgba(rrggbbaa)` (or `#rrggbbaa` / `rrggbbaa`); several with `45deg` make a gradient. Keys the theme leaves out stay as the user's config has them; switching back to `prism` reloads that config. Nothing else gets through — a downloaded theme can't reach `exec` or binds. `shape.blur: true` additionally blurs the shell's dashboard layer.
+
 ### metrics — optional layout overrides
 
 A theme **may** override layout (px numbers; omitted keys keep the prism values): `pageGap` (dashboard gaps, 14), `columns` (Home tab widths `[left, mid, right]`, `[372, 400, 330]`), `pageWidth` (1260), `drawerWidth` (420), `clockWidth`/`clockHeight` (780/648), `pillWidth`/`pillHeight` (270/60), `notifWidth` (400), `islandPad` (36). The **shipped themes don't use it** — the core owns the geometry, so every theme renders identically and only colours/fonts/shape differ.
