@@ -27,6 +27,8 @@ Everything below goes through `qs ipc call <target> <function> [args…]` — th
 | `lock` | `lock`, `preview` |
 | `notify` | `test`, `critical`, `clear` |
 
+A thin wrapper ships with the rice: install.sh puts a `prism` command into `~/.local/bin`, so `prism theme use midnight` does the same as `qs ipc call theme use midnight`.
+
 Examples:
 
 ```bash
