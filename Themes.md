@@ -89,7 +89,31 @@ The ordered spectrum behind `Theme.accent(n)` — island track peek, slider acce
 
 ### hyprland — window decorations
 
-A top-level `hyprland` object restyles Hyprland's windows: rounding, borders, the shadow. Keys are Hyprland 0.55+ option paths from a fixed whitelist — `decoration:rounding`, `general:border_size`, `general:col.active_border`, `general:col.inactive_border`, `decoration:shadow:enabled` / `:color` / `:range` / `:render_power`. With the [hyprbars](https://github.com/hyprwm/hyprland-plugins) plugin loaded, its title bars too: `plugin:hyprbars:enabled`, `bar_height`, `bar_color`, `bar_text_font`, `bar_text_size`, `bar_text_weight`, `bar_text_align`, `bar_padding`, `bar_precedence_over_border`, `col.text` — a theme that sets any of them turns the bars on, the others turn them off; without the plugin the keys are skipped. Colours are `rgba(rrggbbaa)` (or `#rrggbbaa` / `rrggbbaa`); several with `45deg` make a gradient. Keys the theme leaves out stay as the user's config has them; switching back to `prism` reloads that config. Nothing else gets through — a downloaded theme can't reach `exec` or binds. `shape.blur: true` additionally blurs the shell's dashboard layer.
+A theme may restyle Hyprland itself: a top-level `hyprland` object with any config keys (Hyprland 0.55+ paths), plus `"hyprlandEval"` — raw Lua strings for things the keys can't say (layerrules, window rules):
+
+```json
+"hyprland": {
+    "decoration:rounding": 14,
+    "general:border_size": 1,
+    "general:col.active_border": "rgba(46aec5ff) rgba(58bed5ff) 45deg",
+    "general:col.inactive_border": "rgba(16181dff)",
+    "decoration:shadow:enabled": false,
+    "plugin:hyprbars:bar_height": 22,
+    "plugin:hyprbars:bar_text_font": "DM Mono",
+    "plugin:hyprbars:col.text": "rgba(b589d6ff)"
+}
+```
+
+Keys the theme leaves out stay as the user's own config has them; switching back to `prism` reloads that config and reapplies the palette-derived borders. The `plugin:hyprbars:*` keys style the title bars of the [hyprbars](https://github.com/hyprwm/hyprland-plugins) plugin when loaded — a theme that sets any of them turns the bars on, the others turn them off; without the plugin the keys are skipped and the theme keeps working.
+
+**prism's own profile**: the wallpaper palette owns the borders (`primary + tertiary` active, `surface + outline` inactive) — they refresh on every wallpaper switch. With a theme active, wallpapers stop touching Hyprland entirely.
+
+### matugen — per theme
+
+`themes/<name>/matugen/config.toml` is the theme's own matugen config: on every wallpaper switch the shell runs `matugen -c <that config>`, so a theme decides what its palette drives (prism generates `.state/colors.lua` for the shell and the GTK colours). A theme without a `matugen/` folder gets none — wallpaper switches then recolour nothing, and GTK/kitty stay in the last prism activation's colours. Themes are folders under `themes/` (`theme.json` or `<name>.json` inside), fonts live in the theme's own `fonts/`; flat `<name>.json` files still work — that's what `prism theme install <url>` downloads.
+
+> [!WARNING]
+> A theme's hyprland part can say anything to the compositor (up to running commands through `hyprlandEval`) — only install themes you trust.
 
 ### metrics — optional layout overrides
 
