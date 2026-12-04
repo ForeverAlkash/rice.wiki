@@ -15,6 +15,7 @@ Everything below goes through `qs ipc call <target> <function> [args…]` — th
 | `switcher` | `toggle` |
 | `focus` | `toggle`, `pause`, `skip` |
 | `theme` | `toggle`, `light`, `dark`, `use <name>` (a theme file; `prism` = wallpaper palette), `cycle`, `install <url>` (download + validate + refresh the picker), `uninstall <name>` (removes the file; the active theme falls back to prism) |
+| `matugen` | `set <true|false>`, `toggle` — the active theme's matugen (a theme that carries one): whether its accent follows the wallpaper; the same as the Matugen switch in Settings |
 | `overview` | `toggle` |
 | `power` | `toggle` |
 | `cheatsheet` | `toggle` |

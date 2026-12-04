@@ -126,6 +126,8 @@ Values in the `hyprland` section can follow the accent with `"token:<name>"` ref
 
 system24 uses this: the TUI look, with an accent that follows the wallpaper. Such a theme needs a `matugen/` folder whose palette template writes `M.source_color` (copy system24's) — so it is a folder theme: the flat file `prism theme install <url>` downloads carries no matugen folder and keeps the theme's own accent.
 
+The user keeps the last word: the Settings tab shows a **Matugen** switch under the theme row while such a theme is on, and `prism matugen set false` (`set true`, `toggle`) does the same from a keybind or a script. Off, the theme keeps its own accent; the choice is `user.matugen` in `config.json`.
+
 ### matugen — per theme
 
 `themes/<name>/matugen/config.toml` is the theme's own matugen config: on every wallpaper switch the shell runs `matugen -c <that config>`, so a theme decides what its palette drives (prism generates `.state/colors.lua` for the shell and the GTK colours). The shell runs it again when the theme is switched on, so its files always match the active theme; a theme with `accentFromWallpaper` always starts from matugen's most dominant colour (index 0). A theme without a `matugen/` folder gets none — wallpaper switches then recolour nothing, and GTK/kitty stay in the last prism activation's colours. Themes are folders under `themes/` (`theme.json` or `<name>.json` inside), fonts live in the theme's own `fonts/`; flat `<name>.json` files still work — that's what `prism theme install <url>` downloads.
