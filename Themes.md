@@ -124,7 +124,7 @@ Values in the `hyprland` section can follow the accent with `"token:<name>"` ref
 }
 ```
 
-system24 uses this: the TUI look, with an accent that follows the wallpaper. Such a theme needs a `matugen/` folder whose palette template writes `M.source_color` (copy system24's).
+system24 uses this: the TUI look, with an accent that follows the wallpaper. Such a theme needs a `matugen/` folder whose palette template writes `M.source_color` (copy system24's) — so it is a folder theme: the flat file `prism theme install <url>` downloads carries no matugen folder and keeps the theme's own accent.
 
 ### matugen — per theme
 
