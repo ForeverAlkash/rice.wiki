@@ -13,10 +13,12 @@ Re-running the command with the same URL updates the file.
 
 | Theme | Style | Install |
 |---|---|---|
-| **[system24](https://github.com/ForeverAlkash/system24)** | TUI: neutral greys, one purple accent, DM Mono, square corners, 2px borders, flat opaque panels, card labels | `prism theme install https://raw.githubusercontent.com/ForeverAlkash/system24/main/system24.json` |
+| **[system24](https://github.com/ForeverAlkash/system24)** | TUI: neutral greys, one accent, DM Mono, square corners, 2px borders, flat opaque panels, card labels; the accent follows the wallpaper — the theme carries its own matugen | `git clone https://github.com/ForeverAlkash/system24 ~/.config/quickshell/themes/system24` |
 | **[midnight](https://github.com/ForeverAlkash/midnight)** | deep blue glass: translucent panels over the frosted wallpaper (compositor blur), big radii, blue outlines, blue→purple gradient, Figtree | `prism theme install https://raw.githubusercontent.com/ForeverAlkash/midnight/main/midnight.json` |
 | **[catppuccin-mocha](https://github.com/ForeverAlkash/catppuccin-mocha)** | soft pastel: flat opaque rounded panels, lavender→blue→mauve gradient, official Catppuccin Mocha palette | `prism theme install https://raw.githubusercontent.com/ForeverAlkash/catppuccin-mocha/main/catppuccin-mocha.json` |
 | **prism** (default) | no file at all — the wallpaper palette, matugen repaints on every wallpaper change | `qs ipc call theme use prism` |
+
+system24 is a folder theme: it brings its own matugen, which a flat install can't. Cloned as above, its accent follows the wallpaper; installed by URL, the accent stays purple.
 
 ## Share a theme
 
