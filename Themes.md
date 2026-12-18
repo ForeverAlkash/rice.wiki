@@ -126,6 +126,10 @@ Values in the `hyprland` section can follow the accent with `"token:<name>"` ref
 
 system24 uses this: the TUI look, with an accent that follows the wallpaper. Such a theme needs a `matugen/` folder whose palette template writes `M.source_color` (copy system24's) — so it is a folder theme: the flat file `prism theme install <url>` downloads carries no matugen folder and keeps the theme's own accent.
 
+The GTK apps are styled by the theme too: libadwaita 1.6+ ignores the named colours a matugen template writes, so after every matugen run the engine republishes the palette as CSS variables (a `:root` block of `--window-bg-color`-style entries, newer variables derived, accents patched with the wallpaper ladder where one is active), and a theme whose `shape.rounding` differs from the stock one rescales the GTK corner radii — system24's GTK apps come out square, flat and grey like the shell. GTK3's adw-gtk-theme reads the named colours directly and needs no help.
+
+The folder icons follow the accent too: a user-local Papirus-Dark overlay (`scripts/papirus-folders.sh`) is re-pointed at the folder colour closest to the accent's hue (violet for system24, wallpaper-coloured with a wallpaper accent, grey for a near-grey accent); the file manager picks it up the next time it opens. The icon theme must also be set in gsettings (`org.gnome.desktop.interface icon-theme`) — GTK3 reads that source in preference to `gtk-3.0/settings.ini`; install.sh seeds it. And the Matugen switch in Settings (or `prism matugen set false`) gates the whole thing: off, shell and GTK both keep the theme's own accent.
+
 The user keeps the last word: the Settings tab shows a **Matugen** switch under the theme row while such a theme is on, and `prism matugen set false` (`set true`, `toggle`) does the same from a keybind or a script. Off, the theme keeps its own accent; the choice is `user.matugen` in `config.json`.
 
 ### matugen — per theme
